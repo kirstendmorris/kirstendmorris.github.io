@@ -507,13 +507,13 @@ ninja.data = [{
           description: "another project with an image 🎉",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_project/";
-            },},{id: "trips-mexico",
-          title: 'Mexico',
+            },},{id: "trips-mexico-city-and-guanajuato-mexico",
+          title: 'Mexico City and Guanajuato, Mexico',
           description: "",
           section: "Trips",handler: () => {
               window.location.href = "/travel/2026-06-mexico/";
-            },},{id: "trips-switzerland",
-          title: 'Switzerland',
+            },},{id: "trips-riva-san-vitale-switzerland",
+          title: 'Riva San Vitale, Switzerland',
           description: "",
           section: "Trips",handler: () => {
               window.location.href = "/travel/2026-07-switzerland/";
