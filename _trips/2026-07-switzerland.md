@@ -1,6 +1,6 @@
 ---
-title: Switzerland
-place: Switzerland
+title: Riva San Vitale, Switzerland
+place: Riva San Vitale, Switzerland
 date: 2026-06-28
 cover: img-2288.jpg
 when: Jul 2026
