@@ -14,6 +14,7 @@
 
     // ---------- Viewer: click a photo to see it large ----------
     var lb = document.querySelector('.travel-lightbox');
+    document.body.appendChild(lb); // top level, so the theme's fixed navbar and footer can't sit above it
     var lbImg = lb.querySelector('.travel-lb-img');
     var lbCap = lb.querySelector('.travel-lb-caption');
     var lbCount = lb.querySelector('.travel-lb-count');
