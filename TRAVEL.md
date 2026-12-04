@@ -41,8 +41,8 @@ photos:
 ```
 
 - Photos appear in the order listed; reorder lines to rearrange the wall.
-- A caption appears when someone clicks the photo. Photos without a caption
-  just turn gray when clicked.
+- Clicking a photo opens it large; its caption, if it has one, shows underneath.
+  Arrows (or swiping on a phone) move through the trip.
 - `w` and `h` are the photo's pixel size; the script fills them in. If you add
   a photo by hand, you can leave them out and the page works them out once the
   photo loads (the layout may shift slightly while loading).
