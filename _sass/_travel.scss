@@ -28,7 +28,7 @@ $travel-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
   .travel-cover {
     display: block;
     position: relative;
-    width: calc((100% - 20px) / 3); // 3 columns, Masonry adds the 10px gutters
+    width: calc((100% - 10px) / 2); // 2 columns, Masonry adds the 10px gutter
     margin-bottom: 10px;
     overflow: hidden;
     border-radius: 10px;
@@ -75,7 +75,7 @@ $travel-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
     right: 16px;
     bottom: 12px;
     z-index: 1;
-    font-size: 1.35rem;
+    font-size: 1.6rem;
     line-height: 1.25;
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
   }
@@ -106,30 +106,22 @@ $travel-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
   }
 
   @media (max-width: 768px) {
-    .travel-cover {
-      width: calc((100% - 10px) / 2);
-    }
     .travel-cover-label {
-      font-size: 1.15rem;
+      font-size: 1.3rem;
     }
   }
   @media (max-width: 480px) {
     .travel-cover {
-      border-radius: 8px;
-    }
-    .travel-cover-label {
-      left: 10px;
-      right: 10px;
-      bottom: 8px;
-      font-size: 1rem;
-    }
-    .travel-cover-count {
-      top: 6px;
-      right: 6px;
-      padding: 1px 7px;
-      font-size: 0.65rem;
+      width: 100%;
     }
   }
+}
+
+// JavaScript has sized each photo exactly (see _layouts/trip.liquid)
+.travel-wall.is-justified .travel-photo {
+  flex: none;
+  max-width: none;
+  aspect-ratio: auto;
 }
 
 // ---------- Trip page ----------
@@ -156,7 +148,7 @@ $travel-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
 // leftover space in a row is shared out in the same proportion, so heights
 // in a row stay equal while the layout reflows at any screen size.
 .travel-wall {
-  --row: 180px;
+  --row: 400px; // target row height; JavaScript keeps rows close to this
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -168,7 +160,7 @@ $travel-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
   }
 
   @media (max-width: 576px) {
-    --row: 110px;
+    --row: 260px;
     gap: 4px;
   }
 }

@@ -68,13 +68,73 @@ layout: default
       setActive(fig, on);
     }
 
+    // Justified rows: choose which photos share a row so that every row fills
+    // the full width and its height stays as close as possible to --row.
+    // (Without JavaScript the CSS-only layout in _travel.scss still works.)
+    function layout() {
+      var cs = getComputedStyle(wall);
+      var W = wall.clientWidth;
+      var gap = parseFloat(cs.columnGap) || 0;
+      var target = parseFloat(cs.getPropertyValue('--row')) || 400;
+      if (!W) return;
+      var ar = Array.prototype.map.call(photos, function (f) {
+        return parseFloat(f.style.getPropertyValue('--w')) / parseFloat(f.style.getPropertyValue('--h')) || 1.5;
+      });
+      var cap = target * 1.25; // a last row may stretch this tall to reach the right edge
+      var n = ar.length,
+        best = [0],
+        prev = [];
+      for (var i = 1; i <= n; i++) {
+        best[i] = Infinity;
+        var sum = 0;
+        for (var j = i - 1; j >= 0; j--) {
+          sum += ar[j];
+          var h = (W - gap * (i - j - 1)) / sum;
+          var cost = i === n && h > cap ? 0 : Math.pow((h - target) / target, 2);
+          if (best[j] + cost < best[i]) {
+            best[i] = best[j] + cost;
+            prev[i] = j;
+          }
+          if (h < target * 0.5) break; // adding more photos only makes the row shorter
+        }
+      }
+      for (var end = n; end > 0; end = prev[end]) {
+        var start = prev[end],
+          s = 0;
+        for (var k = start; k < end; k++) s += ar[k];
+        var rowH = (W - gap * (end - start - 1)) / s;
+        if (end === n && rowH > cap) rowH = target; // don't blow up a short last row
+        for (k = start; k < end; k++) {
+          photos[k].style.width = Math.floor(ar[k] * rowH * 100) / 100 + 'px';
+          photos[k].style.height = Math.floor(rowH * 100) / 100 + 'px';
+        }
+      }
+      wall.classList.add('is-justified');
+    }
+    var pending = false;
+    function relayout() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(function () {
+        pending = false;
+        layout();
+      });
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(wall);
+    else window.addEventListener('resize', relayout);
+    layout();
+
     photos.forEach(function (fig) {
       // If the size in the trip file was missing, take it from the image once it loads.
       var img = fig.querySelector('img');
       function useNaturalSize() {
         if (img.naturalWidth && img.naturalHeight) {
-          fig.style.setProperty('--w', img.naturalWidth);
-          fig.style.setProperty('--h', img.naturalHeight);
+          var w = String(img.naturalWidth),
+            h = String(img.naturalHeight);
+          if (fig.style.getPropertyValue('--w').trim() === w && fig.style.getPropertyValue('--h').trim() === h) return;
+          fig.style.setProperty('--w', w);
+          fig.style.setProperty('--h', h);
+          relayout();
         }
       }
       if (img.complete) useNaturalSize();
