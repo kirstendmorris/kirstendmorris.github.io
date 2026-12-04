@@ -39,6 +39,8 @@ $travel-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
       display: block;
       width: 100%;
       height: auto;
+      aspect-ratio: 4 / 5; // same shape for every cover, so trips line up in rows
+      object-fit: cover;
       transition: transform 0.6s ease;
     }
 
