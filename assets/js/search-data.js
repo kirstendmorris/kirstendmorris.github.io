@@ -507,6 +507,16 @@ ninja.data = [{
           description: "another project with an image 🎉",
           section: "Projects",handler: () => {
               window.location.href = "/projects/9_project/";
+            },},{id: "trips-mexico",
+          title: 'Mexico',
+          description: "",
+          section: "Trips",handler: () => {
+              window.location.href = "/travel/2026-06-mexico/";
+            },},{id: "trips-switzerland",
+          title: 'Switzerland',
+          description: "",
+          section: "Trips",handler: () => {
+              window.location.href = "/travel/2026-07-switzerland/";
             },},{id: "trips-banff-canada",
           title: 'Banff, Canada',
           description: "",
