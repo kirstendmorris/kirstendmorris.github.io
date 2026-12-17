@@ -1426,8 +1426,8 @@ figure.cover {
 
 // "More news" button under the homepage news list, lined up with the news text
 .news-more {
-  margin: 0.5rem 0 2rem;
-  padding-left: calc(20% + 0.3rem);
+  margin: 0.5rem 0 2rem 20%; // 20% = width of the date column
+  padding-left: 0.3rem;
 
   a.btn {
     margin: 0;
