@@ -1423,3 +1423,24 @@ figure.cover {
     color: #23212d !important;
   }
 }
+
+// "More news" button under the homepage news list, lined up with the news text
+.news-more {
+  margin: 0.5rem 0 2rem;
+  padding-left: calc(20% + 0.3rem);
+
+  a.btn {
+    margin: 0;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--global-theme-color);
+    color: var(--global-theme-color);
+    font-size: 0.9rem;
+    text-transform: none;
+
+    &:hover,
+    &:focus {
+      background-color: var(--global-theme-color);
+      color: var(--global-bg-color);
+    }
+  }
+}

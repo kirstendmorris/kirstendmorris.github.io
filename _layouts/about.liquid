@@ -47,6 +47,9 @@ layout: default
         <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
       </h2>
       {% include news.liquid limit=true %}
+      <div class="news-more">
+        <a href="{{ '/news/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">More news</a>
+      </div>
     {% endif %}
 
     <!-- Latest posts -->
